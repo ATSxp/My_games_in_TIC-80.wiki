@@ -36,12 +36,11 @@ function sceneManager()
 	local s = {}
 	s.scenes = {}
 	s.current_scenes = ""
-	s.overlayer = {}
 
 	return s
 end
 ```
-Three variables of the table were created, ```s.scenes``` will be responsible for storing our scenes, ```s.current_scenes``` is responsible for telling us which index the table is in, that is, which current scene is being performed and last but not least ```s.overlayer``` this one is optional, a table that will draw and update over everyone in the scene.
+Three variables of the table were created, ```s.scenes``` will be responsible for storing our scenes, ```s.current_scenes``` is responsible for telling us which index the table is in, that is, which current scene is being performed.
 
 Now we can with the declared variables we can proceed, now I will create some functions:
 ```lua
@@ -55,30 +54,12 @@ function s:active(name)
 	s.scenes[s.current_scene]:onActive()
 end
 
-function s:pop()
-	table.remove(s.overlayer, 1)
-	if #s.overlayer > 1 then
-		s.s.scenes[1]:onActive()
-	end
-end
-
-function s:push(overlay)
-	table.insert(s.overlayer, 1, overlay)
-	overlay:onActive()
-end
-
 function s:update()
 	s.scenes[s.current_scene]:update()
-	for i, v in ipairs(s.overlayer)do
-		v:update()
-	end
 end
 
 function s:draw()
 	s.scenes[s.current_scene]:draw()
-	for i, v in ipairs(s.overlayer)do
-		v:draw()
-	end
 end
 ```
 I know, it's too much function! But don't be scared, I'll explain one by one, it's easy, I swear.
@@ -100,39 +81,63 @@ function s:active(name)
 	s.scenes[s.current_scene]:onActive()
 end
 ```
-
-The ```s:pop()``` and ```s:push()``` functions are based on the JavaScript functions of the same name (since Lua unfortunately does not have these functions), while ```pop``` removes something from the beginning of the table (ie the first index), ```push``` adds a value to the first index of the table.
-This ```if``` statement in ```s:pop()``` I don't see why explain it because just read it and you understand what it's doing. The parameter in ```s:push()``` is to add our overlayer.
-
-In short, these two functions are for ```overlay```, if you're not interested in that, forget about that part. The ```onActive``` function also applies in this case
-
-```lua
-function s:pop()
-	table.remove(s.overlayer, 1)
-	if #s.overlayer > 1 then
-		s.s.scenes[1]:onActive()
-	end
-end
-
-function s:push(overlay)
-	table.insert(s.overlayer, 1, overlay)
-	overlay:onActive()
-end
-```
-
 And finally, ```s:update()``` and ```s:draw()```, there is no secret, they are just "drawing" and "updating" the scenes present in the table.
 ```lua
 function s:update()
 	s.scenes[s.current_scene]:update()
-	for i, v in ipairs(s.overlayer)do
-		v:update()
-	end
 end
 
 function s:draw()
 	s.scenes[s.current_scene]:draw()
-	for i, v in ipairs(s.overlayer)do
-		v:draw()
-	end
 end
 ```
+
+
+I know this tutorial is long, but please continue because it will be worth it, what seems difficult is actually quite easy, you just need to try and practice =).
+
+Remember, if you're learning, you're not making mistakes. ;)
+
+Okay, we finished our function, now it's time to test and also teach how to use the function.
+
+
+I declared a variable called ```mgr``` (Manager) that receives the same table present in ```sceneManager```. Then we must create the scene, create a function, and do the same as we did in ```sceneManager``` but adding only these functions:
+```lua
+
+mgr = sceneManager()
+
+function Hello()
+	local s = {}
+	function s:onActive() -- optional
+
+	end
+
+	function s:update()
+
+	end
+
+	function s:draw()
+		cls()
+		print("Hello World!", 0, 0, 12)
+	end
+	return s
+end
+```
+After that, let's add this scene:
+:
+
+```lua
+mgr:add(Hello(), "hello")
+```
+
+then we activate it. 
+And for TIC to see and update our scenes, let's call two more functions that came with us in the ```sceneManager``` function
+```lua
+mgr:active("hello")
+
+function TIC()
+	mgr:update()
+	mgr:draw()
+	t = t + 1
+end
+```
+And look:
