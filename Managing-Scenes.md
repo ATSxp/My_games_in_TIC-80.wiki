@@ -63,7 +63,7 @@ end
 ```
 I know, it's too much function! But don't be scared, I'll explain one by one, it's easy, I swear.
 
-Let's start with the function ```s:add(scene, name)```, as the name says it will add the scenes, its parameters are simple ```scene``` is for us to put a function (function? In a parameter? What are you talking about? Calm down little grasshopper, I'll get there soon), ```name``` is for us to choose the name of the scene, very important because it will be with this name that we will be able to access it in the table ` ``scenes```.
+Let's start with the function ```s:add(scene, name)```, as the name says it will add the scenes, its parameters are simple ```scene``` is for us to put a function (function? In a parameter? What are you talking about? Calm down little grasshopper, I'll get there soon), ```name``` is for us to choose the name of the scene, very important because it will be with this name that we will be able to access it in the table ```scenes```.
 ```lua
 function s:add(scene, name)
 	s.scenes[name] = scene
