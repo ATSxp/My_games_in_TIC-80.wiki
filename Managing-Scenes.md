@@ -217,7 +217,7 @@ mgr = sceneManager()
 function Hello()
 	local s = {}
 	function s:onActive()
-
+		trace("Thankyou for read =)", 9)
 	end
 
 	function s:update()
