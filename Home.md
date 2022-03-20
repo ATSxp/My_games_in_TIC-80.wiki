@@ -1,6 +1,6 @@
 # Tutorials for TIC-80
 
-## Hello, I'm here to teach you some things on the TIC-80
+Hello, I'm here to teach you some things on the TIC-80
 
 | Tutorial | Language | Screenshot |
 |:---------:|:--------:|:---------:|
