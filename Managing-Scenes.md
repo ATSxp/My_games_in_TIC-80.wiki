@@ -101,4 +101,38 @@ function s:active(name)
 end
 ```
 
-The ```s:pop()``` and ```s:push()``` functions are based on the JavaScript functions of the same name (since Lua unfortunately does not have these functions), while ```pop ``` removes something from the beginning of the table (ie the first index), ```push``` adds a value to the first index of the table.
+The ```s:pop()``` and ```s:push()``` functions are based on the JavaScript functions of the same name (since Lua unfortunately does not have these functions), while ```pop``` removes something from the beginning of the table (ie the first index), ```push``` adds a value to the first index of the table.
+This ```if``` statement in ```s:pop()``` I don't see why explain it because just read it and you understand what it's doing. The parameter in ```s:push()``` is to add our overlayer.
+
+In short, these two functions are for ```overlay```, if you're not interested in that, forget about that part. The ```onActive``` function also applies in this case
+
+```lua
+function s:pop()
+	table.remove(s.overlayer, 1)
+	if #s.overlayer > 1 then
+		s.s.scenes[1]:onActive()
+	end
+end
+
+function s:push(overlay)
+	table.insert(s.overlayer, 1, overlay)
+	overlay:onActive()
+end
+```
+
+And finally, ```s:update()``` and ```s:draw()```, there is no secret, they are just "drawing" and "updating" the scenes present in the table.
+```lua
+function s:update()
+	s.scenes[s.current_scene]:update()
+	for i, v in ipairs(s.overlayer)do
+		v:update()
+	end
+end
+
+function s:draw()
+	s.scenes[s.current_scene]:draw()
+	for i, v in ipairs(s.overlayer)do
+		v:draw()
+	end
+end
+```
