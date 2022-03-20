@@ -143,6 +143,22 @@ And look:
 
 ![screen2](https://user-images.githubusercontent.com/92697714/159179942-278b841a-ffcb-4f9e-931f-b0e0e527b28d.png)
 
+But WAIT! Still want to know what that optional function does?
+It is only called when the scene is activated, very useful if you want to create a cutscene system. Look:
+
+If I add something to this function...
+```lua
+-- in Hello function
+function s:onActive()
+	trace("Thankyou for read =)", 9)
+end
+```
+then:
+
+![video2](https://user-images.githubusercontent.com/92697714/159183582-78515d05-ed16-4fdf-beac-497112d84af7.gif)
+
+As soon as the scene was activated (basically when I ran the game) it called us this function, as a consequence printing it in our terminal.
+
 All code:
 ```lua
 -- name: Scene Manager
