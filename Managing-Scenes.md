@@ -183,30 +183,12 @@ function sceneManager()
 		s.scenes[s.current_scene]:onActive()
 	end
 
-	function s:pop()
-		table.remove(s.overlayer, 1)
-		if #s.overlayer > 1 then
-			s.s.scenes[1]:onActive()
-		end
-	end
-
-	function s:push(overlay)
-		table.insert(s.overlayer, 1, overlay)
-		overlay:onActive()
-	end
-
 	function s:update()
 		s.scenes[s.current_scene]:update()
-		for i, v in ipairs(s.overlayer)do
-			v:update()
-		end
 	end
 
 	function s:draw()
 		s.scenes[s.current_scene]:draw()
-		for i, v in ipairs(s.overlayer)do
-			v:draw()
-		end
 	end
 
 	return s
