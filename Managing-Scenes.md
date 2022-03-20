@@ -231,8 +231,8 @@ function Hello()
 	return s
 end
 
-mgr:add(Hello(), "game")
-mgr:active("game")
+mgr:add(Hello(), "hello")
+mgr:active("hello")
 
 function TIC()
 	mgr:update()
